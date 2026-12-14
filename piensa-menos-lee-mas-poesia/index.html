@@ -71,9 +71,6 @@
       display:flex; align-items:center; justify-content:center;
       padding:110px 16px 60px; overflow:hidden;
     }
-    header.libro-hero video{
-      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
-    }
     header.libro-hero::before{
       content:""; position:absolute; inset:0; z-index:-1;
       background:linear-gradient(to bottom, rgba(15,23,42,.78), rgba(15,23,42,.35));
@@ -82,10 +79,11 @@
       width:min(1000px,100%);
       display:flex; flex-wrap:wrap; gap:34px; align-items:center; justify-content:center;
     }
-    .hero-cover{ flex:0 0 280px; max-width:300px; }
+    /* tapa 512x800: se muestra a 256px para que quede nítida en pantallas 2x */
+    .hero-cover{ flex:0 0 256px; max-width:256px; }
     .hero-cover img{
-      width:100%; height:auto; display:block;
-      filter:drop-shadow(0 22px 34px rgba(0,0,0,.7));
+      width:100%; height:auto; display:block; border-radius:6px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 24px 48px rgba(0,0,0,.7);
     }
     .hero-text{
       flex:1 1 320px; max-width:520px; color:#f9fafb;
@@ -193,7 +191,7 @@
 
     @media (max-width:768px){
       header.libro-hero{ padding-top:90px; min-height:auto; }
-      .hero-cover{ flex-basis:180px; max-width:200px; }
+      .hero-cover{ flex-basis:200px; max-width:200px; }
       .hero-text{ padding:18px; }
       .cta-row .btn-primaria,.cta-row .btn-secundaria{ width:100%; }
     }
@@ -219,13 +217,10 @@
 
   <!-- HERO -->
   <header class="libro-hero">
-    <video autoplay muted loop playsinline>
-      <source src="/hero.mp4" type="video/mp4">
-    </video>
 
     <div class="hero-grid">
       <div class="hero-cover">
-        <img src="/piensa-menos-lee-mas-poesia.png" width="593" height="1039"
+        <img src="/piensa-menos-lee-mas-poesia.jpg" width="512" height="800"
              alt="Tapa del libro Piensa menos, lee más poesía, de Mabel Padilla">
       </div>
 
